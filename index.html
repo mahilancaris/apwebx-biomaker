@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="APWEBX BioMaker — Create stunning social media bios, stylish Unicode text, and unique usernames in seconds. Free, open-source, and 100% private." />
+  <meta name="theme-color" content="#080808" />
+  <title>APWEBX BioMaker — Create Your Identity. Express Yourself.</title>
+
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+
+  <!-- Google Fonts (with Tamil & Sinhala Unicode support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <!-- Ambient Background Effects -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="APWEBX BioMaker Home">
+        <img src="assets/images/logo.png" alt="APWEBX Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">APWEBX <span>BioMaker</span></span>
+          <span class="brand-sub" data-i18n="brand_tagline">Create Your Identity. Express Yourself.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav_home">Home</a>
+        <a href="#generator" class="nav-link" data-i18n="nav_generator">Bio Generator</a>
+        <a href="#fonts" class="nav-link" data-i18n="nav_fonts">Stylish Fonts</a>
+        <a href="#usernames" class="nav-link" data-i18n="nav_username">Username Generator</a>
+        <a href="#templates" class="nav-link" data-i18n="nav_templates">Templates</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-select-wrap" title="Language">
+          <i data-lucide="globe"></i>
+          <label for="lang-switcher" class="sr-only">Select Language</label>
+          <select id="lang-switcher" class="lang-select" aria-label="Select Language">
+            <option value="en">EN</option>
+            <option value="ta">தமிழ்</option>
+            <option value="si">සිංහල</option>
+          </select>
+        </div>
+
+        <a href="https://github.com/mahilancaris/apwebx-biomaker" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-github">
+          <i data-lucide="github"></i>
+          <span class="github-btn-label" data-i18n="nav_github">GitHub</span>
+        </a>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero_badge">Free • Open Source • Privacy First</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero_title_1">Your Bio. Your Style.</span><br />
+          <span class="gradient-red" data-i18n="hero_title_2">Your Identity.</span>
+        </h1>
+
+        <p class="hero-desc" data-i18n="hero_desc">
+          Create stunning social media bios, stylish text and unique usernames in seconds.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#generator" class="btn btn-primary">
+            <i data-lucide="sparkles"></i>
+            <span data-i18n="hero_cta_primary">Create Your Bio</span>
+          </a>
+          <a href="#templates" class="btn btn-secondary">
+            <i data-lucide="layout-grid"></i>
+            <span data-i18n="hero_cta_secondary">Explore Templates</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <i data-lucide="library"></i>
+            <span data-i18n="stat_templates">120+ Bio Templates</span>
+          </div>
+          <div class="stat-card">
+            <i data-lucide="type"></i>
+            <span data-i18n="stat_fonts">10+ Stylish Fonts</span>
+          </div>
+          <div class="stat-card">
+            <i data-lucide="languages"></i>
+            <span data-i18n="stat_languages">3 Languages</span>
+          </div>
+          <div class="stat-card">
+            <i data-lucide="shield-check"></i>
+            <span data-i18n="stat_privacy">100% Local &amp; Private</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Bio Generator Section -->
+    <section class="section" id="generator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="wand-2" style="width:14px;height:14px;"></i> <span data-i18n="gen_section_tag">Studio</span></span>
+          <h2 class="section-title" data-i18n="gen_section_title">Social Media Bio Generator</h2>
+          <p class="section-desc" data-i18n="gen_section_desc">
+            Pick your platform, choose a category, customize with emojis and stylish fonts, and preview live.
+          </p>
+        </div>
+
+        <div class="generator-grid">
+          <!-- LEFT COLUMN: Editor Controls -->
+          <div class="glass-panel">
+            <div class="form-group">
+              <div class="form-label-row">
+                <label class="form-label"><i data-lucide="smartphone"></i> <span data-i18n="lbl_platform">Platform</span></label>
+              </div>
+              <div class="pill-group" id="platform-pills"></div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label class="form-label"><i data-lucide="tag"></i> <span data-i18n="lbl_category">Bio Category</span></label>
+              </div>
+              <div class="pill-group" id="generator-category-pills"></div>
+            </div>
+
+            <div class="form-group form-row-2">
+              <div>
+                <label for="bio-name-input" class="form-label" style="margin-bottom:0.4rem;">
+                  <i data-lucide="user"></i> <span data-i18n="lbl_display_name">Display Name</span>
+                </label>
+                <input type="text" id="bio-name-input" class="input-control" maxlength="50" placeholder="APWEBX Creator" />
+              </div>
+              <div>
+                <label for="bio-handle-input" class="form-label" style="margin-bottom:0.4rem;">
+                  <i data-lucide="at-sign"></i> <span data-i18n="lbl_handle">Username / Handle</span>
+                </label>
+                <input type="text" id="bio-handle-input" class="input-control" maxlength="40" placeholder="@apwebx.lk" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="quick-template-select" class="form-label"><i data-lucide="file-text"></i> <span data-i18n="lbl_quick_templates">Quick Template Selector</span></label>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-random-bio">
+                  <i data-lucide="shuffle"></i>
+                  <span data-i18n="btn_random">Random Bio</span>
+                </button>
+              </div>
+              <select id="quick-template-select" class="select-control"></select>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="bio-text-input" class="form-label"><i data-lucide="edit-3"></i> <span data-i18n="lbl_bio_text">Bio Text</span></label>
+                <select id="bio-font-select" class="select-control" style="width:auto;padding:0.35rem 0.65rem;font-size:0.8rem;" aria-label="Apply stylish font">
+                  <option value="" data-i18n="lbl_font_style">Apply Stylish Font</option>
+                </select>
+              </div>
+              <textarea id="bio-text-input" class="textarea-control" placeholder="Write your bio here or select a template..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="form-label-row">
+                <label class="form-label"><i data-lucide="smile"></i> <span data-i18n="lbl_emoji_picker">Emoji Bio Creator</span></label>
+              </div>
+              <div class="emoji-tabs" id="emoji-tabs"></div>
+              <div class="emoji-grid" id="emoji-grid"></div>
+            </div>
+
+            <div class="editor-actions">
+              <button type="button" class="btn btn-primary" id="btn-copy-bio">
+                <i data-lucide="copy"></i>
+                <span data-i18n="btn_copy">Copy Bio</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-copy-all-bio">
+                <i data-lucide="clipboard-copy"></i>
+                <span data-i18n="btn_copy_all">Copy All</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-save-recent">
+                <i data-lucide="bookmark-plus"></i>
+                <span data-i18n="btn_save_recent">Save to Recent</span>
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-clear-bio">
+                <i data-lucide="trash-2"></i>
+                <span data-i18n="btn_clear">Clear</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Live Social Media Preview -->
+          <div class="preview-sticky">
+            <div class="glass-panel">
+              <div class="form-label-row" style="margin-bottom:0.8rem;">
+                <span class="form-label"><i data-lucide="eye"></i> <span data-i18n="preview_title">Live Profile Preview</span></span>
+              </div>
+
+              <div class="preview-switcher" role="tablist" aria-label="Preview Style">
+                <button type="button" class="preview-tab active" data-style="instagram">Instagram</button>
+                <button type="button" class="preview-tab" data-style="tiktok">TikTok</button>
+                <button type="button" class="preview-tab" data-style="facebook">Facebook</button>
+              </div>
+
+              <div class="mock-phone style-instagram" id="mock-phone">
+                <div class="mock-topbar">
+                  <span id="mock-platform-label">Instagram Profile</span>
+                  <i data-lucide="more-horizontal" style="width:16px;height:16px;"></i>
+                </div>
+                <div class="mock-cover"></div>
+
+                <div class="mock-profile-head">
+                  <div class="mock-avatar">
+                    <div class="mock-avatar-inner" id="mock-avatar-fallback">AP</div>
+                  </div>
+                  <div class="mock-stats">
+                    <div class="mock-stat"><strong>48</strong><span>Posts</span></div>
+                    <div class="mock-stat"><strong>12.4K</strong><span>Followers</span></div>
+                    <div class="mock-stat"><strong>320</strong><span>Following</span></div>
+                  </div>
+                </div>
+
+                <div class="mock-name">
+                  <span id="mock-name">APWEBX Creator</span>
+                  <span class="verified-badge" title="Verified Preview">✓</span>
+                </div>
+                <div class="mock-handle" id="mock-handle">@apwebx.lk</div>
+                <div class="mock-bio" id="mock-bio"></div>
+
+                <div class="mock-btns">
+                  <div class="mock-action-btn primary">Follow</div>
+                  <div class="mock-action-btn">Message</div>
+                  <div class="mock-action-btn">Share</div>
+                </div>
+              </div>
+
+              <div class="char-meter-wrap">
+                <div class="char-meter-top">
+                  <span id="char-count">0 / 150 (Instagram)</span>
+                  <span class="char-status" id="char-status" data-i18n="len_optimal">Optimal length</span>
+                </div>
+                <div class="char-bar">
+                  <div class="char-bar-fill" id="char-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="editor-actions" style="margin-top:1rem;">
+                <button type="button" class="btn btn-primary" style="width:100%;" id="btn-download-png">
+                  <i data-lucide="download"></i>
+                  <span data-i18n="btn_download_png">Download PNG</span>
+                </button>
+              </div>
+
+              <div class="recent-box">
+                <span class="form-label"><i data-lucide="history"></i> <span data-i18n="lbl_recent">Recently Used Bios</span></span>
+                <div class="recent-list" id="recent-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stylish Font Generator Section -->
+    <section class="section" id="fonts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="type" style="width:14px;height:14px;"></i> <span data-i18n="fonts_section_tag">Typography</span></span>
+          <h2 class="section-title" data-i18n="fonts_section_title">Stylish Text Generator</h2>
+          <p class="section-desc" data-i18n="fonts_section_desc">
+            Type once and transform your text into eye-catching Unicode fonts ready for any bio.
+          </p>
+        </div>
+
+        <div class="glass-panel">
+          <label for="fonts-input" class="form-label" style="margin-bottom:0.5rem;">
+            <i data-lucide="keyboard"></i> <span data-i18n="fonts_input_label">Enter your text</span>
+          </label>
+          <input type="text" id="fonts-input" class="input-control" style="font-size:1.1rem;padding:0.95rem 1.15rem;" data-i18n-placeholder="fonts_input_ph" placeholder="APWEBX BioMaker" />
+          <div class="fonts-grid" id="fonts-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Username Generator Section -->
+    <section class="section" id="usernames">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="at-sign" style="width:14px;height:14px;"></i> <span data-i18n="user_section_tag">Branding</span></span>
+          <h2 class="section-title" data-i18n="user_section_title">Creative Username Generator</h2>
+          <p class="section-desc" data-i18n="user_section_desc">
+            Generate unique, memorable handles from your name, nickname, interests, and style preferences.
+          </p>
+        </div>
+
+        <div class="glass-panel">
+          <div class="username-form-grid">
+            <div>
+              <label for="user-name" class="form-label" style="margin-bottom:0.4rem;" data-i18n="user_name_lbl">Name</label>
+              <input type="text" id="user-name" class="input-control" placeholder="e.g. Alex" />
+            </div>
+            <div>
+              <label for="user-nick" class="form-label" style="margin-bottom:0.4rem;" data-i18n="user_nick_lbl">Nickname</label>
+              <input type="text" id="user-nick" class="input-control" placeholder="e.g. Lex" />
+            </div>
+            <div>
+              <label for="user-interest" class="form-label" style="margin-bottom:0.4rem;" data-i18n="user_interest_lbl">Interests</label>
+              <input type="text" id="user-interest" class="input-control" placeholder="e.g. Design" />
+            </div>
+            <div>
+              <label for="user-keyword" class="form-label" style="margin-bottom:0.4rem;" data-i18n="user_keyword_lbl">Keywords</label>
+              <input type="text" id="user-keyword" class="input-control" placeholder="e.g. Studio" />
+            </div>
+          </div>
+
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="user-num" checked />
+              <span data-i18n="user_include_num">Include numbers</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="user-sym" checked />
+              <span data-i18n="user_include_sym">Include special characters (_ . x)</span>
+            </label>
+          </div>
+
+          <div class="editor-actions" style="margin-top:0;">
+            <button type="button" class="btn btn-primary" id="btn-generate-usernames">
+              <i data-lucide="sparkles"></i>
+              <span data-i18n="user_generate_btn">Generate Usernames</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-copy-all-usernames" disabled>
+              <i data-lucide="copy"></i>
+              <span data-i18n="user_copy_all_btn">Copy All Suggestions</span>
+            </button>
+          </div>
+
+          <div class="username-results" id="username-results">
+            <div class="empty-state" data-i18n="user_empty">Enter at least a name, nickname, or keyword and click Generate.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio Templates Library Section -->
+    <section class="section" id="templates">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i data-lucide="layout-grid" style="width:14px;height:14px;"></i> <span data-i18n="tpl_section_tag">Library</span></span>
+          <h2 class="section-title" data-i18n="tpl_section_title">120+ Ready-Made Bio Templates</h2>
+          <p class="section-desc" data-i18n="tpl_section_desc">
+            Filter by category, search by keyword, favorite your picks, or send straight to the editor.
+          </p>
+        </div>
+
+        <div class="templates-toolbar">
+          <div class="search-box">
+            <i data-lucide="search"></i>
+            <label for="template-search" class="sr-only">Search templates</label>
+            <input type="search" id="template-search" class="input-control" data-i18n-placeholder="tpl_search_ph" placeholder="Search templates (e.g. coffee, love, developer, travel)..." />
+          </div>
+          <div class="pill-group" id="template-filters"></div>
+        </div>
+
+        <div class="templates-grid" id="templates-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-link">
+            <img src="assets/images/logo.png" alt="APWEBX Logo" class="brand-logo" />
+            <div class="brand-text">
+              <span class="brand-name">APWEBX <span>BioMaker</span></span>
+              <span class="brand-sub" data-i18n="brand_tagline">Create Your Identity. Express Yourself.</span>
+            </div>
+          </a>
+          <p class="footer-desc" data-i18n="footer_desc">
+            Free, open-source social media bio studio built by APWEBX. Everything runs locally in your browser—no sign-ups, no servers, no tracking.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_links">Navigation</h4>
+          <ul>
+            <li><a href="#home" data-i18n="nav_home">Home</a></li>
+            <li><a href="#generator" data-i18n="nav_generator">Bio Generator</a></li>
+            <li><a href="#fonts" data-i18n="nav_fonts">Stylish Fonts</a></li>
+            <li><a href="#usernames" data-i18n="nav_username">Username Generator</a></li>
+            <li><a href="#templates" data-i18n="nav_templates">Templates</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 data-i18n="footer_project">Project</h4>
+          <ul>
+            <li><a href="https://apwebx.lk" target="_blank" rel="noopener noreferrer">apwebx.lk</a></li>
+            <li><a href="https://github.com/mahilancaris/apwebx-biomaker" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+            <li><a href="LICENSE">MIT License</a></li>
+            <li><a href="CONTRIBUTING.md">Contributing</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 <a href="https://apwebx.lk" target="_blank" rel="noopener noreferrer">APWEBX</a>. Released under the MIT License.</span>
+        <span data-i18n="footer_privacy">100% client-side. Your bios and favorites stay in LocalStorage.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Application Scripts (order matters) -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/language.js"></script>
+  <script src="assets/js/fonts.js"></script>
+  <script src="assets/js/username.js"></script>
+  <script src="assets/js/templates.js"></script>
+  <script src="assets/js/bio-generator.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
